@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Data &amp; AI Strategy - KPI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>Microsoft Data &amp; AI Strategy - KPI Dashboard</h1>
+                    <p class="subtitle">Performance Tracking &amp; Projections FY2025-2027</p>
+                </div>
+                <div class="header-meta">
+                    <span class="timestamp">Last updated: October 22, 2025 2:00 PM CEST</span>
+                    <button class="btn btn-outline refresh-btn" onclick="refreshData()">
+                        <span class="icon">↻</span> Refresh
+                    </button>
+                    <button class="btn btn-primary export-btn" onclick="exportData()">
+                        <span class="icon">↓</span> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="financial">Financial</button>
+                <button class="tab-btn" data-tab="operational">Operational</button>
+                <button class="tab-btn" data-tab="governance">Governance</button>
+            </div>
+            <div class="time-selector">
+                <select id="yearSelector" class="form-control">
+                    <option value="fy2025">FY2025</option>
+                    <option value="fy2026">FY2026</option>
+                    <option value="fy2027">FY2027</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <section class="executive-summary">
+                    <h2>Executive Summary</h2>
+                    <div class="summary-cards">
+                        <div class="summary-card" data-metric="azure-revenue">
+                            <div class="card-header">
+                                <h3>Azure Revenue</h3>
+                                <span class="status status-success">On Track</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="current-value">$75B</div>
+                                <div class="target-info">
+                                    <span class="arrow">→</span>
+                                    <span class="target">$115B</span>
+                                    <span class="growth">+53%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-metric="ai-services">
+                            <div class="card-header">
+                                <h3>AI Services</h3>
+                                <span class="status status-success">Exceeding</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="current-value">$13.2B</div>
+                                <div class="target-info">
+                                    <span class="arrow">→</span>
+                                    <span class="target">$26.8B</span>
+                                    <span class="growth">+103%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-metric="copilot">
+                            <div class="card-header">
+                                <h3>Copilot Organizations</h3>
+                                <span class="status status-success">On Track</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="current-value">230K</div>
+                                <div class="target-info">
+                                    <span class="arrow">→</span>
+                                    <span class="target">650K</span>
+                                    <span class="growth">+183%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-metric="market-share">
+                            <div class="card-header">
+                                <h3>Market Share</h3>
+                                <span class="status status-success">On Track</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="current-value">25%</div>
+                                <div class="target-info">
+                                    <span class="arrow">→</span>
+                                    <span class="target">28%</span>
+                                    <span class="growth">+3pp</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="key-metrics">
+                    <h2>Key Metrics Grid</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">📈</div>
+                            <div class="metric-value">34%</div>
+                            <div class="metric-label">Growth Rate</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">😊</div>
+                            <div class="metric-value">42→55</div>
+                            <div class="metric-label">Customer NPS</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-value">43%→46%</div>
+                            <div class="metric-label">Operating Margin</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🏢</div>
+                            <div class="metric-value">400→550</div>
+                            <div class="metric-label">Data Centers</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🏆</div>
+                            <div class="metric-value">85%→95%</div>
+                            <div class="metric-label">Fortune 500</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🤖</div>
+                            <div class="metric-value">16pp→22pp</div>
+                            <div class="metric-label">AI Contribution</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💵</div>
+                            <div class="metric-value">16%→28%</div>
+                            <div class="metric-label">ROI on AI Investment</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">⏱️</div>
+                            <div class="metric-value">99.92%→99.97%</div>
+                            <div class="metric-label">Uptime</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🌿</div>
+                            <div class="metric-value">75→88</div>
+                            <div class="metric-label">ESG Score</div>
+                            <div class="metric-trend up">↗</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="performance-status">
+                    <h2>Performance Status Chart</h2>
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/0d9115e7072db31d5bfbe06299fe0b06/c75f85c9-febd-4d8c-bfa2-60f74a7d4044/5fa51650.png" alt="Microsoft KPI Current vs Target Performance" class="chart-image">
+                </section>
+            </div>
+
+            <!-- Financial Tab -->
+            <div class="tab-content" id="financial">
+                <section class="revenue-trajectory">
+                    <h2>Revenue Trajectory</h2>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="roi-breakdown">
+                    <h2>ROI Breakdown</h2>
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/0d9115e7072db31d5bfbe06299fe0b06/6421a9cf-9a63-402e-968e-140d0a2d88bf/fe4b1169.png" alt="Microsoft AI Investment ROI Waterfall Chart" class="chart-image">
+                </section>
+
+                <section class="financial-kpi-table">
+                    <h2>Financial KPI Table</h2>
+                    <div class="table-container">
+                        <table class="kpi-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>FY2025</th>
+                                    <th>FY2026 Proj</th>
+                                    <th>FY2027 Proj</th>
+                                    <th>CAGR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Revenue ($B)</td>
+                                    <td>280.5</td>
+                                    <td>318.4</td>
+                                    <td>358.2</td>
+                                    <td>13.1%</td>
+                                </tr>
+                                <tr>
+                                    <td>Azure Revenue ($B)</td>
+                                    <td>75.0</td>
+                                    <td>95.0</td>
+                                    <td>115.0</td>
+                                    <td>23.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>AI Services ($B)</td>
+                                    <td>13.2</td>
+                                    <td>18.5</td>
+                                    <td>26.8</td>
+                                    <td>42.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Copilot ($B)</td>
+                                    <td>2.4</td>
+                                    <td>5.6</td>
+                                    <td>9.2</td>
+                                    <td>95.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>Operating Income ($B)</td>
+                                    <td>120.6</td>
+                                    <td>143.3</td>
+                                    <td>164.9</td>
+                                    <td>17.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>Net Income ($B)</td>
+                                    <td>101.0</td>
+                                    <td>118.7</td>
+                                    <td>136.4</td>
+                                    <td>16.2%</td>
+                                </tr>
+                                <tr>
+                                    <td>Operating Margin (%)</td>
+                                    <td>43.0%</td>
+                                    <td>45.0%</td>
+                                    <td>46.0%</td>
+                                    <td>3.4%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Operational Tab -->
+            <div class="tab-content" id="operational">
+                <section class="operational-excellence">
+                    <h2>Operational Excellence Metrics</h2>
+                    <div class="operational-cards">
+                        <div class="operational-card">
+                            <div class="card-header">
+                                <h3>Copilot Active Users</h3>
+                                <div class="trend-arrow up">↗</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="current">12.5M</div>
+                                <div class="target">Target: 55M</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 23%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="operational-card">
+                            <div class="card-header">
+                                <h3>Azure Uptime</h3>
+                                <div class="trend-arrow up">↗</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="current">99.92%</div>
+                                <div class="target">Target: 99.97%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 99%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="operational-card">
+                            <div class="card-header">
+                                <h3>Security Incidents</h3>
+                                <div class="trend-arrow down">↘</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="current">100/month</div>
+                                <div class="target">Target: 30/month</div>
+                                <div class="progress-bar">
+                                    <div class="progress warning" style="width: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="operational-card">
+                            <div class="card-header">
+                                <h3>Customer NPS</h3>
+                                <div class="trend-arrow up">↗</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="current">42</div>
+                                <div class="target">Target: 55</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 76%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="operational-card">
+                            <div class="card-header">
+                                <h3>Employee Productivity</h3>
+                                <div class="trend-arrow up">↗</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="current">+10%</div>
+                                <div class="target">Target: +18%</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 56%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ai-platform-performance">
+                    <h2>AI Platform Performance</h2>
+                    <div class="chart-container">
+                        <canvas id="aiPerformanceChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="productivity-impact">
+                    <h2>Productivity Impact</h2>
+                    <div class="productivity-stats">
+                        <div class="impact-stat">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-value">13 hours/month</div>
+                            <div class="stat-label">Time Saved</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-value">25%</div>
+                            <div class="stat-label">Faster Onboarding</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="stat-icon">📧</div>
+                            <div class="stat-value">31%</div>
+                            <div class="stat-label">Email Time Reduction</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Governance Tab -->
+            <div class="tab-content" id="governance">
+                <section class="responsible-ai">
+                    <h2>Responsible AI Scorecard</h2>
+                    <div class="ai-principles">
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Fairness</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Reliability</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Privacy</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Inclusiveness</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Transparency</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-card">
+                            <div class="principle-header">
+                                <h3>Accountability</h3>
+                                <span class="compliance-badge">✓ 100%</span>
+                            </div>
+                            <div class="principle-stats">
+                                <div class="stat">Incidents: 0</div>
+                                <div class="certification">🏆 Certified</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="compliance-metrics">
+                    <h2>Compliance Metrics</h2>
+                    <div class="compliance-indicators">
+                        <div class="circular-progress" data-percentage="98">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle" stroke="#0078D4" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                <circle class="progress-ring__progress" stroke="#00BCF2" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="percentage">98%</div>
+                                <div class="label">GDPR Score</div>
+                            </div>
+                        </div>
+                        
+                        <div class="circular-progress" data-percentage="100">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle" stroke="#0078D4" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                <circle class="progress-ring__progress" stroke="#00BCF2" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="percentage">245</div>
+                                <div class="label">Aether Reviews</div>
+                            </div>
+                        </div>
+                        
+                        <div class="circular-progress" data-percentage="100">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle" stroke="#0078D4" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                <circle class="progress-ring__progress" stroke="#00BCF2" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="percentage">1200</div>
+                                <div class="label">Model Validations</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="esg-impact">
+                    <h2>ESG Impact Dashboard</h2>
+                    <div class="esg-metrics">
+                        <div class="esg-card">
+                            <h3>Carbon Intensity Reduction</h3>
+                            <div class="progress-container">
+                                <div class="progress-bar large">
+                                    <div class="progress" style="width: 67%">
+                                        <span class="progress-label">12% → 18% Target</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="esg-card">
+                            <h3>ESG Risk Score</h3>
+                            <div class="score-display">
+                                <div class="current-score">75</div>
+                                <div class="arrow">→</div>
+                                <div class="target-score">88</div>
+                                <div class="score-label">out of 100</div>
+                            </div>
+                        </div>
+                        
+                        <div class="esg-card">
+                            <h3>Data Center Efficiency</h3>
+                            <div class="efficiency-stats">
+                                <div class="stat">
+                                    <span class="value">1.12</span>
+                                    <span class="label">PUE Score</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="value">85%</span>
+                                    <span class="label">Renewable Energy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="data-sources">
+                    <strong>Data Sources:</strong> Microsoft Financial Reports, Azure Analytics, Copilot Metrics, Customer Satisfaction Surveys
+                </div>
+                <div class="disclaimer">
+                    <em>Projections based on FY2025 performance and strategic targets</em>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
